@@ -1,0 +1,9 @@
+{
+  "note":"Illustrative example only; live evaluations come from Gemini.",
+  "targetRole":"Full Stack AI Engineer", "difficulty":"Intermediate",
+  "turns":[
+    {"question":"How would you validate incoming JSON in a TypeScript API?","answer":"Use runtime schema validation, reject invalid data with 400, and only pass parsed data to persistence.","evaluation":{"correctness":90,"depth":82,"relevance":96,"totalScore":89,"feedback":"Clear validation and error handling. Explain schema reuse as a further detail.","strengths":["Runtime validation","Clear error response"],"improvements":["Explain schema reuse"]}},
+    {"question":"How would you avoid processing an answer twice when a request is retried?","answer":"Use an idempotency key and atomic update so repeated requests return saved results.","evaluation":{"correctness":84,"depth":76,"relevance":93,"totalScore":84,"feedback":"Good approach. Describe a unique key and processing lease.","strengths":["Understands idempotency","Connects retries with cost"],"improvements":["Explain lease expiry and unique index"]}}
+  ],
+  "finalReport":{"overallScore":87,"strengths":["Runtime validation","Clear error response","Understands idempotency"],"weakAreas":["Explain schema reuse","Explain lease expiry and unique index"],"suggestions":["Practice shared validation schemas","Review idempotency keys and expiring processing leases"]}
+}

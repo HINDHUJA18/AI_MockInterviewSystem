@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Adaptive Mock Interview API",
+    "description": "Health, start, answer, and report request flow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sessionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Start interview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.data?.sessionId) pm.collectionVariables.set('sessionId', data.data.sessionId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"candidateName\": \"Candidate\",\n  \"studentId\": \"student-001\",\n  \"targetRole\": \"Full Stack AI Engineer\",\n  \"skills\": [\"TypeScript\", \"Next.js\", \"MongoDB\"],\n  \"difficulty\": \"Intermediate\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/interview/start"
+      }
+    },
+    {
+      "name": "Submit answer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answer\": \"Write your practice answer here.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/interview/{{sessionId}}/answer"
+      }
+    },
+    {
+      "name": "Final report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/interview/{{sessionId}}/report"
+      }
+    }
+  ]
+}

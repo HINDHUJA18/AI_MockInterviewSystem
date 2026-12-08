@@ -1,0 +1,12 @@
+import mongoose, { Schema, Document } from "mongoose";
+export interface IInterview extends Document {
+  sessionId: string; studentId?: string; candidateName?: string; skills: string[]; targetRole: string; difficulty: "Beginner" | "Intermediate" | "Advanced";
+  questions: { question: string; answer?: string; difficulty: string; askedAt: Date; answeredAt?: Date; evaluation?: { correctness: number; depth: number; relevance: number; totalScore: number; feedback: string; strengths: string[]; improvements: string[] } }[];
+  currentQuestionIndex: number; status: "in-progress" | "completed"; processingUntil?: Date | null; overallScore?: number; report?: { strengths: string[]; weakAreas: string[]; suggestions: string[]; summary: string };
+}
+const EvaluationSchema = new Schema({ correctness: { type: Number, min: 0, max: 100, required: true }, depth: { type: Number, min: 0, max: 100, required: true }, relevance: { type: Number, min: 0, max: 100, required: true }, totalScore: { type: Number, min: 0, max: 100, required: true }, feedback: { type: String, required: true }, strengths: { type: [String], default: [] }, improvements: { type: [String], default: [] } }, { _id: false });
+const QuestionSchema = new Schema({ question: { type: String, required: true }, answer: String, difficulty: { type: String, required: true }, askedAt: { type: Date, default: Date.now }, answeredAt: Date, evaluation: { type: EvaluationSchema, default: undefined } }, { _id: false });
+const InterviewSchema = new Schema<IInterview>({ sessionId: { type: String, required: true, unique: true, index: true }, studentId: { type: String, index: true, trim: true }, candidateName: { type: String, trim: true, maxlength: 100 }, skills: { type: [String], required: true }, targetRole: { type: String, required: true, trim: true }, difficulty: { type: String, enum: ["Beginner", "Intermediate", "Advanced"], required: true }, questions: { type: [QuestionSchema], default: [] }, currentQuestionIndex: { type: Number, default: 0 }, status: { type: String, enum: ["in-progress", "completed"], default: "in-progress", index: true }, processingUntil: { type: Date, default: null }, overallScore: Number, report: { strengths: [String], weakAreas: [String], suggestions: [String], summary: String } }, { timestamps: true });
+InterviewSchema.index({ studentId: 1, createdAt: -1 });
+const Interview = mongoose.models.Interview || mongoose.model<IInterview>("Interview", InterviewSchema);
+export default Interview;
